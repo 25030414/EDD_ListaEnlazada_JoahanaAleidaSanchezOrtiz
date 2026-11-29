@@ -9,7 +9,7 @@ namespace ListaEnlazada.Logica
          public int Dato { get; set; }
          public Nodo Siguiente { get; set; }
 
-        //metodos
+
         public Nodo(int dato, Nodo siguiente = null)
         {
             Dato = dato;
