@@ -78,7 +78,7 @@ namespace ListaEnlazada.Logica
                 _cantidad++;
             }
         }
-
+        //metodo eliminar por posicion
         public void Eliminar(int posicion)
         {
             if (EstaVacia)
@@ -217,6 +217,55 @@ namespace ListaEnlazada.Logica
                 actual = actual.Siguiente;
             }
             return sb.ToString();   
+        }
+
+        // metodo para verificar si un número es par
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+        }
+
+        // metodo para verificar si un número es primo
+        public bool EsPrimo(int numero)
+        {
+            if (numero <= 1) return false;
+            if (numero <= 2) return true;
+            if (numero % 2 == 0) return false;
+            for (int i = 3; i <= numero /i; i += 2)
+            {
+                if (numero % i == 0)
+                
+                    return false;
+            }
+            return true;
+        }
+
+        //metodo para obtener una lista con los numeros pares de la Lista Enlazada
+        public List<int> ObtenerPares()
+        {
+            var resultado = new List<int>();
+            var actual = _inicio;
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                    resultado.Add(actual.Dato);
+                actual= actual.Siguiente;
+            }
+            return resultado;
+        }     
+
+        //metodo para obtener una lista con los numero primos de la lista enlazada
+        public List<int> ObtenerPrimos()
+        {
+            var resultado = new List<int>();
+            var actual = _inicio;
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                    resultado.Add(actual.Dato);
+                actual= actual.Siguiente;
+            }
+            return resultado;
         }
     }
 }

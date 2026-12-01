@@ -95,7 +95,13 @@ namespace ListaEnlazada.UI.Logica
                             Console.WriteLine($"Tiempo transcurrido: {restaTiempo.Minutes}minutos, {restaTiempo.Seconds} segundos, {restaTiempo.Milliseconds} milisegundos, {restaTiempo.Nanoseconds} nanosegundos");
                             break;
                         case "7":
+                            Console.WriteLine("Numeros pares en la lista: ");
+                            Console.WriteLine("Pares: " + string.Join(", ", lista.ObtenerPares()));
+                            break;
                         case "8":
+                            Console.WriteLine("Numeros primos en la lista: ");
+                            Console.WriteLine("Primos: " + string.Join(", ", lista.ObtenerPrimos()));
+                            break;
                         case "9":
                         case "10":
                         case "11":
@@ -124,6 +130,14 @@ namespace ListaEnlazada.UI.Logica
                 }
             }
             while (opcion != "15");
+
+            var listaPrueba = new MiListaEnlazada();
+            int[] valoresPrueba = { 1, 2, 3, 4, 5, 6, 7, 8, 11, 16, 19, 20 };
+            foreach (var v in valoresPrueba)
+            {
+                listaPrueba.Agregar(v);
+            }
+            Console.ReadKey();
         }
     }
 }
