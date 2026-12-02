@@ -103,8 +103,23 @@ namespace ListaEnlazada.UI.Logica
                             Console.WriteLine("Primos: " + string.Join(", ", lista.ObtenerPrimos()));
                             break;
                         case "9":
+                            Console.Write("Ingrese el valor a buscar (secuencial): ");
+                            int valSec = int.Parse(Console.ReadLine() ?? "0");
+                            int posSec = lista.BusquedaSecuencial(valSec);
+                            Console.WriteLine(posSec >= 0 ? $"Encontrado en la posicion: {posSec}" : "Valor no encontrado.");
+                            break;
                         case "10":
+                            Console.Write("Ingrese el valor a buscar (mejorada): ");
+                            int valMej= int.Parse(Console.ReadLine() ?? "0");
+                            int posMej = lista.BusquedaMejorada(valMej);
+                            Console.WriteLine(posMej >= 0 ? $"Encontrado en la posicion: {posMej}" : "Valor no encontrado.");
+                            break;
                         case "11":
+                            Console.Write("Ingrese el valor a buscar (todas las concidencias): ");
+                            int valTodos = int.Parse(Console.ReadLine() ?? "0");
+                            var posiciones = lista.BuscarTodos(valTodos);
+                            Console.WriteLine(posiciones.Count > 0 ? $"Encontrado en las posiciones: {string.Join(",", posiciones)}" : "Valor no encontrado.");
+                            break;
                         case "12":
                         case "13":
                         case "14":

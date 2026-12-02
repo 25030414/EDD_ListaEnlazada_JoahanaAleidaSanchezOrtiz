@@ -14,7 +14,7 @@ namespace ListaEnlazada.Logica
 
         //contructor
 
-        public MiListaEnlazada() 
+        public MiListaEnlazada()
         {
             _inicio = null;
             _fin = null;
@@ -42,7 +42,7 @@ namespace ListaEnlazada.Logica
                 _fin.Siguiente = nuevo;
                 _fin = nuevo;
             }
-            _cantidad++;    
+            _cantidad++;
         }
 
         //metodo insertar en una posicion especifica
@@ -66,7 +66,7 @@ namespace ListaEnlazada.Logica
                 return;
             }
             Nodo actual = _inicio;
-            for (int i = 0; i < posicion -1 && actual != null; i++)
+            for (int i = 0; i < posicion - 1 && actual != null; i++)
             {
                 actual = actual.Siguiente;
             }
@@ -100,7 +100,7 @@ namespace ListaEnlazada.Logica
                 return;
             }
             Nodo anterior = _inicio;
-            for (int i = 0; i < posicion -1 && anterior != null; i++)
+            for (int i = 0; i < posicion - 1 && anterior != null; i++)
             {
                 anterior = anterior.Siguiente;
             }
@@ -138,7 +138,7 @@ namespace ListaEnlazada.Logica
             Nodo anterior = _inicio;
             while (anterior.Siguiente != null && anterior.Siguiente.Dato != valor)
             {
-                anterior = anterior.Siguiente;   
+                anterior = anterior.Siguiente;
             }
             if (anterior.Siguiente != null)
             {
@@ -150,7 +150,7 @@ namespace ListaEnlazada.Logica
                 _cantidad--;
                 return true;
             }
-            return false;   
+            return false;
         }
 
         //metodo cambiar el valor en una posicion determinada
@@ -216,7 +216,7 @@ namespace ListaEnlazada.Logica
                 }
                 actual = actual.Siguiente;
             }
-            return sb.ToString();   
+            return sb.ToString();
         }
 
         // metodo para verificar si un número es par
@@ -231,10 +231,10 @@ namespace ListaEnlazada.Logica
             if (numero <= 1) return false;
             if (numero <= 2) return true;
             if (numero % 2 == 0) return false;
-            for (int i = 3; i <= numero /i; i += 2)
+            for (int i = 3; i <= numero / i; i += 2)
             {
                 if (numero % i == 0)
-                
+
                     return false;
             }
             return true;
@@ -249,10 +249,10 @@ namespace ListaEnlazada.Logica
             {
                 if (EsPar(actual.Dato))
                     resultado.Add(actual.Dato);
-                actual= actual.Siguiente;
+                actual = actual.Siguiente;
             }
             return resultado;
-        }     
+        }
 
         //metodo para obtener una lista con los numero primos de la lista enlazada
         public List<int> ObtenerPrimos()
@@ -263,9 +263,68 @@ namespace ListaEnlazada.Logica
             {
                 if (EsPrimo(actual.Dato))
                     resultado.Add(actual.Dato);
-                actual= actual.Siguiente;
+                actual = actual.Siguiente;
             }
             return resultado;
+        }
+
+        // metodo de busqueda secuencial 
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo actual = _inicio;
+            int indice = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return indice;
+                }
+                actual = actual.Siguiente;
+                indice++;
+            }
+            return -1;
+        }
+
+        // metodo de busqueda mejorada
+        public int BusquedaMejorada(int valor)
+        {
+            if (EstaVacia)
+            {
+                return -1;
+            }
+            Nodo actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        // metodo para buscar todas las posiciones 
+        public List<int> BuscarTodos(int valor)
+        {
+            List<int> posiciones = new List<int>();
+            Nodo actual = _inicio;
+            int indice = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    posiciones.Add(indice);
+                }
+                actual = actual.Siguiente;
+                indice++;
+            }
+            return posiciones;
         }
     }
 }
