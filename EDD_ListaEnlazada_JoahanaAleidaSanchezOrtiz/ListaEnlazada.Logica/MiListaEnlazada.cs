@@ -241,28 +241,28 @@ namespace ListaEnlazada.Logica
         }
 
         //metodo para obtener una lista con los numeros pares de la Lista Enlazada
-        public List<int> ObtenerPares()
+        public MiListaEnlazada ObtenerPares()
         {
-            var resultado = new List<int>();
+            var resultado = new MiListaEnlazada();
             var actual = _inicio;
             while (actual != null)
             {
                 if (EsPar(actual.Dato))
-                    resultado.Add(actual.Dato);
+                    resultado.Agregar(actual.Dato);
                 actual = actual.Siguiente;
             }
             return resultado;
         }
 
         //metodo para obtener una lista con los numero primos de la lista enlazada
-        public List<int> ObtenerPrimos()
+        public MiListaEnlazada ObtenerPrimos()
         {
-            var resultado = new List<int>();
+            var resultado = new MiListaEnlazada();
             var actual = _inicio;
             while (actual != null)
             {
                 if (EsPrimo(actual.Dato))
-                    resultado.Add(actual.Dato);
+                    resultado.Agregar(actual.Dato);
                 actual = actual.Siguiente;
             }
             return resultado;
@@ -287,8 +287,9 @@ namespace ListaEnlazada.Logica
         }
 
         // metodo de busqueda mejorada
-        public int BusquedaMejorada(int valor)
+        public int BusquedaMejorada(int valor, out int comparaciones)
         {
+            comparaciones = 0;
             if (EstaVacia)
             {
                 return -1;
@@ -298,6 +299,7 @@ namespace ListaEnlazada.Logica
 
             while (actual != null)
             {
+                comparaciones = 0;
                 if (actual.Dato == valor)
                 {
                     return posicion;
@@ -309,9 +311,9 @@ namespace ListaEnlazada.Logica
         }
 
         // metodo para buscar todas las posiciones 
-        public List<int> BuscarTodos(int valor)
+        public MiListaEnlazada BuscarTodos(int valor)
         {
-            List<int> posiciones = new List<int>();
+            MiListaEnlazada posiciones = new MiListaEnlazada();
             Nodo actual = _inicio;
             int indice = 0;
 
@@ -319,12 +321,102 @@ namespace ListaEnlazada.Logica
             {
                 if (actual.Dato == valor)
                 {
-                    posiciones.Add(indice);
+                    posiciones.Agregar(indice);
                 }
                 actual = actual.Siguiente;
                 indice++;
             }
             return posiciones;
+        }
+
+        // metodo de ordenamiento burbuja en la lista enlazada
+        public void OrdenamientoBurbuja()
+        {
+            if (_inicio == null || _inicio.Siguiente == null)
+                return;
+
+            bool huboIntercambio;
+            do
+            {
+                huboIntercambio = false;
+                Nodo actual = _inicio;
+
+                while (actual.Siguiente != null)
+                {
+                    if (actual.Dato > actual.Siguiente.Dato)
+                    {
+                        int temp = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = temp;
+                        huboIntercambio = true;
+                    }
+                    actual = actual.Siguiente;
+                }
+            }
+            while (huboIntercambio);
+        }
+
+        //metodo de ordenamiento por seleccion 
+        public void OrdenamientoSeleccion()
+        {
+            if (_inicio == null || _inicio.Siguiente == null)
+                return;
+
+            for (Nodo actual = _inicio; actual != null; actual = actual.Siguiente)
+            {
+                Nodo menor = actual;
+                for (Nodo siguiente = actual.Siguiente; siguiente != null; siguiente = siguiente.Siguiente)
+                {
+                    if (siguiente.Dato < menor.Dato)
+                    {
+                        menor = siguiente;
+                    }
+                }
+                if (menor != actual)
+                {
+                    int tem = actual.Dato;
+                    actual.Dato = menor.Dato;
+                    menor.Dato = tem;
+                }
+            }
+        }
+
+        //metodo de ordenamiento por insercion 
+        public void OrdenamientoInsercion()
+        {
+            if (_inicio == null || _inicio.Siguiente == null)
+                return;
+            Nodo ordenada = null;
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo siguiente = actual.Siguiente;
+                if (ordenada == null || actual.Dato <= ordenada.Dato)
+                {
+                    actual.Siguiente = ordenada;
+                    ordenada = actual;
+                }
+                else
+                {
+                    Nodo temp = ordenada;
+                    while (temp.Siguiente != null && temp.Siguiente.Dato< actual.Dato)
+                    {
+                      temp = temp.Siguiente;   
+                    }
+                    actual.Siguiente = temp.Siguiente;
+                    temp.Siguiente = actual;
+                }
+                actual = siguiente;
+            }
+             _inicio = ordenada;
+
+            Nodo ultimo = _inicio;
+            while (ultimo != null && ultimo.Siguiente != null)
+            {
+                ultimo = ultimo.Siguiente; 
+            }
+            _fin = ultimo;
         }
     }
 }
